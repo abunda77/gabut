@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Http\Controllers\Mobile\DashboardController;
 use App\Http\Controllers\Mobile\LandingController;
+use App\Http\Controllers\Mobile\ProfileController;
 use App\Http\Controllers\Mobile\RekeningController;
 use Closure;
 use Illuminate\Http\Request;
@@ -21,6 +22,7 @@ class ServeMobilePage
         'home' => [LandingController::class, '__invoke'],
         'dashboard' => [DashboardController::class, '__invoke'],
         'rekening.index' => [RekeningController::class, 'index'],
+        'profile.edit' => [ProfileController::class, 'edit'],
     ];
 
     /**

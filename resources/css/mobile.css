@@ -629,6 +629,12 @@ a {
     border-radius: 8px;
 }
 
+.m-inline-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
 .m-stored-image {
     display: flex;
     flex-direction: column;
