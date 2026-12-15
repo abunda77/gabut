@@ -28,6 +28,39 @@
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                @can('admin.access')
+                    <p class="sb-heading">{{ __('Admin') }}</p>
+
+                    <flux:sidebar.group class="grid">
+                        <flux:sidebar.item :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
+                            <x-slot name="icon">
+                                <span class="sb-chip sb-chip--iris">
+                                    <flux:icon.users class="size-4" />
+                                </span>
+                            </x-slot>
+                            {{ __('Pengguna') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item :href="route('admin.roles')" :current="request()->routeIs('admin.roles')" wire:navigate>
+                            <x-slot name="icon">
+                                <span class="sb-chip sb-chip--amber">
+                                    <flux:icon.shield-check class="size-4" />
+                                </span>
+                            </x-slot>
+                            {{ __('Peran') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item :href="route('admin.permissions')" :current="request()->routeIs('admin.permissions')" wire:navigate>
+                            <x-slot name="icon">
+                                <span class="sb-chip sb-chip--sky">
+                                    <flux:icon.key class="size-4" />
+                                </span>
+                            </x-slot>
+                            {{ __('Izin') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
             </flux:sidebar.nav>
 
             <flux:spacer />
