@@ -6,8 +6,11 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/storage/blaze
 /vendor
 .env
+.env.*
+!.env.example
 .env.backup
 .env.production
 .phpactor.json
@@ -38,3 +41,8 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
