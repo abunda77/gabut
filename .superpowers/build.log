@@ -1,0 +1,37 @@
+
+> build
+> vp build
+
+[plugin laravel:fonts] Optimized font fallbacks require the optional "fontaine" package. Install it, or set "optimizedFallbacks: false" on your fonts to disable the feature.
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/manifest.json                                        3.03 kB │ gzip:  0.54 kB
+public/build/fonts-manifest.json                                 10.79 kB │ gzip:  0.96 kB
+public/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2    16.86 kB
+public/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2    17.23 kB
+public/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2    17.40 kB
+public/build/assets/instrument-serif-400-normal-BVbkICAY.woff    18.33 kB
+public/build/assets/instrument-serif-400-normal-DnYpCC2O.woff2   21.03 kB
+public/build/assets/jetbrains-mono-400-normal-V6pRDFza.woff2     21.16 kB
+public/build/assets/instrument-sans-400-normal-D1W7dsQl.woff     21.24 kB
+public/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff     21.65 kB
+public/build/assets/instrument-sans-600-normal-B9e8oLYv.woff     21.67 kB
+public/build/assets/jetbrains-mono-500-normal-BWZEU5yA.woff2     21.83 kB
+public/build/assets/jetbrains-mono-400-normal-6-qcROiO.woff      27.49 kB
+public/build/assets/jetbrains-mono-500-normal-CJOVTJB7.woff      28.20 kB
+public/build/assets/fonts-BspDYyV1.css                            4.80 kB │ gzip:  0.53 kB
+public/build/assets/mobile-DPeuny1-.css                           8.65 kB │ gzip:  2.34 kB
+public/build/assets/app-BmNp7pRK.css                            440.70 kB │ gzip: 46.54 kB
+public/build/assets/app-BvRk9kiK.js                               0.00 kB │ gzip:  0.02 kB
+public/build/assets/mobile-C-bNkGWO.js                            1.13 kB │ gzip:  0.55 kB
+public/build/assets/passkeys-CsxEE3hN.js                         12.07 kB │ gzip:  3.90 kB
+
+✓ built in 5.30s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.8s of this 5.2s build (91%).
+2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin @tailwindcss/vite:generate:build transform (2 calls)
+  - plugin vite:css transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+

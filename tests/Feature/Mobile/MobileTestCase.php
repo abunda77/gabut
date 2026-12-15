@@ -16,6 +16,14 @@ abstract class MobileTestCase extends TestCase
 
     protected const IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // State statis Livewire (mis. auto-inject aset) bisa terbawa dari test lain di proses yang sama.
+        app('livewire')->flushState();
+    }
+
     protected function operator(): User
     {
         $user = User::factory()->create();

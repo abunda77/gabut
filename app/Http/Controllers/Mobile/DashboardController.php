@@ -12,12 +12,12 @@ class DashboardController extends Controller
     /**
      * Halaman dashboard versi mobile.
      */
-    public function __invoke(Request $request, DashboardSummary $summary): View
+    public function __invoke(Request $request): View
     {
         $user = $request->user();
 
         return view('mobile.dashboard', [
-            ...$summary->for($user),
+            ...app(DashboardSummary::class)->for($user),
             'user' => $user,
         ]);
     }

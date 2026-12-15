@@ -14,19 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ServeMobilePage
 {
     /**
-     * Route yang punya versi mobile: nama route => [controller, method].
-     *
-     * @var array<string, array{0: class-string, 1: string}>
-     */
-    private const PAGES = [
-        'home' => [LandingController::class, '__invoke'],
-        'dashboard' => [DashboardController::class, '__invoke'],
-        'rekening.index' => [RekeningController::class, 'index'],
-        'profile.edit' => [ProfileController::class, 'edit'],
-    ];
-
-    /**
-     * Delegasikan request GET mobile ke controller mobile; selain itu lanjut ke handler desktop.
+     * Delegasikan request GET mobile ke halaman mobile; selain itu lanjut ke handler desktop.
      *
      * @param  Closure(Request): (Response)  $next
      */
@@ -37,15 +25,27 @@ class ServeMobilePage
         }
 
         $routeName = $request->route()?->getName();
-        $target = $routeName === null ? null : (self::PAGES[$routeName] ?? null);
+        $handler = $routeName === null ? null : ($this->pages()[$routeName] ?? null);
 
-        if ($target === null) {
+        if ($handler === null) {
             return $next($request);
         }
 
-        [$controller, $method] = $target;
-        $result = app()->call([app($controller), $method], ['request' => $request]);
+        return response($handler($request));
+    }
 
-        return $result instanceof View ? response($result) : $result;
+    /**
+     * Route yang punya versi mobile: nama route => penghasil view mobile.
+     *
+     * @return array<string, Closure(Request): View>
+     */
+    private function pages(): array
+    {
+        return [
+            'home' => fn (Request $request): View => app(LandingController::class)($request),
+            'dashboard' => fn (Request $request): View => app(DashboardController::class)($request),
+            'rekening.index' => fn (Request $request): View => app(RekeningController::class)->index($request),
+            'profile.edit' => fn (Request $request): View => app(ProfileController::class)->edit($request),
+        ];
     }
 }
