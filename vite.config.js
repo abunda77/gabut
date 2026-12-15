@@ -10,6 +10,8 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
+                'resources/css/mobile.css',
+                'resources/js/mobile.js',
             ],
             refresh: true,
             fonts: [

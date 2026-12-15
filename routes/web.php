@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Middleware\ServeMobilePage;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::view('/', 'welcome')
+    ->middleware(ServeMobilePage::class)
+    ->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
