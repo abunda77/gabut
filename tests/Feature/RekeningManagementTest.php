@@ -222,6 +222,57 @@ class RekeningManagementTest extends TestCase
             ->assertSee('x-on:livewire-upload-finish="uploadingImages = false"', false);
     }
 
+    public function test_stored_image_can_be_removed_from_the_form(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->operator());
+
+        $rekening = Rekening::factory()->create();
+        $path = 'rekening/hapus.jpg';
+        Storage::disk('public')->put($path, 'gambar');
+        $image = RekeningImage::query()->create(['rekening_id' => $rekening->id, 'path' => $path]);
+
+        Livewire::test('pages::rekening')
+            ->call('edit', $rekening->id)
+            ->call('removeStoredImage', $image->id)
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseMissing('rekening_images', ['id' => $image->id]);
+        Storage::disk('public')->assertMissing($path);
+    }
+
+    public function test_stored_image_of_another_rekening_cannot_be_removed(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->operator());
+
+        $edited = Rekening::factory()->create();
+        $other = Rekening::factory()->create();
+        $image = RekeningImage::query()->create(['rekening_id' => $other->id, 'path' => 'rekening/lain.jpg']);
+
+        Livewire::test('pages::rekening')
+            ->call('edit', $edited->id)
+            ->call('removeStoredImage', $image->id)
+            ->assertNotFound();
+
+        $this->assertDatabaseHas('rekening_images', ['id' => $image->id]);
+    }
+
+    public function test_newly_selected_image_can_be_cancelled_before_saving(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs($this->operator());
+
+        Livewire::test('pages::rekening')
+            ->call('create')
+            ->set('newImages', [UploadedFile::fake()->image('a.jpg'), UploadedFile::fake()->image('b.jpg')])
+            ->call('removeNewImage', 0)
+            ->assertCount('newImages', 1);
+    }
+
     private function operator(): User
     {
         $user = User::factory()->create();

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Rekening;
+use App\Models\RekeningImage;
 use Flux\Flux;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
@@ -108,7 +109,7 @@ new #[Title('Rekening')] class extends Component {
     /**
      * Gambar yang akan ditampilkan pada formulir: gambar tersimpan + unggahan baru.
      *
-     * @return array<int, array{url: string, name: string}>
+     * @return array<int, array{id: int|null, index: int|null, url: string, name: string}>
      */
     #[Computed]
     public function formImages(): array
@@ -120,15 +121,19 @@ new #[Title('Rekening')] class extends Component {
 
             foreach ($rekening?->images ?? [] as $image) {
                 $images[] = [
+                    'id' => $image->id,
+                    'index' => null,
                     'url' => $this->imageUrl($image->path),
                     'name' => (string) $rekening?->nama_nasabah,
                 ];
             }
         }
 
-        foreach ($this->newImages as $newImage) {
+        foreach ($this->newImages as $index => $newImage) {
             try {
                 $images[] = [
+                    'id' => null,
+                    'index' => $index,
                     'url' => $newImage->temporaryUrl(),
                     'name' => (string) $this->nama_nasabah,
                 ];
@@ -138,6 +143,42 @@ new #[Title('Rekening')] class extends Component {
         }
 
         return $images;
+    }
+
+    /**
+     * Hapus gambar yang sudah tersimpan pada rekening yang sedang diubah.
+     */
+    public function removeStoredImage(int $imageId): void
+    {
+        $this->authorize('rekening.manage');
+
+        $image = RekeningImage::query()
+            ->where('rekening_id', $this->editingRekeningId)
+            ->findOrFail($imageId);
+
+        Storage::disk('public')->delete($image->path);
+        $image->delete();
+
+        unset($this->formImages);
+
+        Flux::toast(variant: 'success', text: __('Gambar dihapus.'));
+    }
+
+    /**
+     * Batalkan salah satu gambar yang baru dipilih sebelum disimpan.
+     */
+    public function removeNewImage(int $index): void
+    {
+        $this->authorize('rekening.manage');
+
+        unset($this->newImages[$index]);
+
+        $this->newImages = array_values($this->newImages);
+
+        unset($this->formImages);
+
+        $this->resetValidation('newImages');
+        $this->resetValidation('newImages.*');
     }
 
     public function create(): void
@@ -493,19 +534,44 @@ new #[Title('Rekening')] class extends Component {
                     @if ($this->formImages !== [])
                         <div class="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                             @foreach ($this->formImages as $formImage)
-                                <a
-                                    href="{{ $formImage['url'] }}"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="block overflow-hidden rounded-lg border border-[var(--d-rule)]"
-                                >
-                                    <img
-                                        src="{{ $formImage['url'] }}"
-                                        alt="{{ __('Gambar rekening :name', ['name' => $formImage['name']]) }}"
-                                        class="h-24 w-full object-cover"
-                                        loading="lazy"
-                                    />
-                                </a>
+                                <div class="relative">
+                                    <a
+                                        href="{{ $formImage['url'] }}"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="block overflow-hidden rounded-lg border border-[var(--d-rule)]"
+                                    >
+                                        <img
+                                            src="{{ $formImage['url'] }}"
+                                            alt="{{ __('Gambar rekening :name', ['name' => $formImage['name']]) }}"
+                                            class="h-24 w-full object-cover"
+                                            loading="lazy"
+                                        />
+                                    </a>
+
+                                    @if ($formImage['id'] !== null)
+                                        <flux:button
+                                            size="sm"
+                                            variant="danger"
+                                            icon="trash"
+                                            class="absolute top-1 end-1"
+                                            wire:click="removeStoredImage({{ $formImage['id'] }})"
+                                            wire:confirm="{{ __('Hapus gambar ini?') }}"
+                                        >
+                                            <span class="sr-only">{{ __('Hapus gambar') }}</span>
+                                        </flux:button>
+                                    @else
+                                        <flux:button
+                                            size="sm"
+                                            variant="ghost"
+                                            icon="x-mark"
+                                            class="absolute top-1 end-1"
+                                            wire:click="removeNewImage({{ $formImage['index'] }})"
+                                        >
+                                            <span class="sr-only">{{ __('Batalkan gambar') }}</span>
+                                        </flux:button>
+                                    @endif
+                                </div>
                             @endforeach
                         </div>
                     @endif
