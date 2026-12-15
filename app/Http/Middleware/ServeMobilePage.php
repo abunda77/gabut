@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Http\Controllers\Mobile\DashboardController;
 use App\Http\Controllers\Mobile\LandingController;
+use App\Http\Controllers\Mobile\RekeningController;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -19,6 +20,7 @@ class ServeMobilePage
     private const PAGES = [
         'home' => [LandingController::class, '__invoke'],
         'dashboard' => [DashboardController::class, '__invoke'],
+        'rekening.index' => [RekeningController::class, 'index'],
     ];
 
     /**
