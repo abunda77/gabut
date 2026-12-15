@@ -10,9 +10,13 @@
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/manifest.webmanifest">
         @vite(['resources/css/mobile.css', 'resources/js/mobile.js'])
     </head>
     <body class="m-body">
+        <button type="button" class="m-install" data-install-app hidden>
+            pasang aplikasi
+        </button>
         <div class="m-shell">
             {{ $slot }}
             <footer class="m-footer">

@@ -21,5 +21,7 @@ Route::middleware(['auth', 'verified', 'can:rekening.manage', ServeMobilePage::c
     Route::livewire('rekening', 'pages::rekening')->name('rekening.index');
 });
 
+Route::view('offline', 'mobile.offline')->name('mobile.offline');
+
 require __DIR__.'/settings.php';
 require __DIR__.'/mobile.php';
