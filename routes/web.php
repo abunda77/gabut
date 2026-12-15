@@ -14,4 +14,8 @@ Route::middleware(['auth', 'verified', 'can:admin.access'])->group(function () {
     Route::livewire('admin/permissions', 'pages::admin.permissions')->name('admin.permissions');
 });
 
+Route::middleware(['auth', 'verified', 'can:rekening.manage'])->group(function () {
+    Route::livewire('rekening', 'pages::rekening')->name('rekening.index');
+});
+
 require __DIR__.'/settings.php';

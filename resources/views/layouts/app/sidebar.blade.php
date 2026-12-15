@@ -29,6 +29,21 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
+                @can('rekening.manage')
+                    <p class="sb-heading">{{ __('Nasabah') }}</p>
+
+                    <flux:sidebar.group class="grid">
+                        <flux:sidebar.item :href="route('rekening.index')" :current="request()->routeIs('rekening.index')" wire:navigate>
+                            <x-slot name="icon">
+                                <span class="sb-chip sb-chip--jade">
+                                    <flux:icon.credit-card class="size-4" />
+                                </span>
+                            </x-slot>
+                            {{ __('Rekening') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
+
                 @can('admin.access')
                     <p class="sb-heading">{{ __('Admin') }}</p>
 

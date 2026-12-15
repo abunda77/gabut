@@ -19,6 +19,7 @@ class RolePermissionSeeder extends Seeder
         ['name' => 'users.manage', 'label' => 'Kelola pengguna', 'description' => 'Menambah, mengubah, dan menghapus pengguna.'],
         ['name' => 'roles.manage', 'label' => 'Kelola peran', 'description' => 'Menambah, mengubah, dan menghapus peran.'],
         ['name' => 'permissions.manage', 'label' => 'Kelola izin', 'description' => 'Menambah, mengubah, dan menghapus izin.'],
+        ['name' => 'rekening.manage', 'label' => 'Kelola rekening', 'description' => 'Menambah, mengubah, dan menghapus data rekening nasabah.'],
     ];
 
     /**

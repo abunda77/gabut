@@ -36,7 +36,11 @@ class AppServiceProvider extends ServiceProvider
     protected function configurePermissions(): void
     {
         Gate::before(function (User $user, string $ability): ?bool {
-            return $user->hasRole(Role::SUPER_ADMIN) ? true : null;
+            if ($user->hasRole(Role::SUPER_ADMIN)) {
+                return true;
+            }
+
+            return $user->hasPermission($ability) ? true : null;
         });
     }
 
