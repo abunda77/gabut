@@ -493,7 +493,7 @@ a {
 }
 
 .m-btn--sm {
-    min-height: 38px;
+    min-height: var(--m-tap);
     padding: 0.35rem 0.7rem;
     font-size: 0.8rem;
     flex: 1;
@@ -547,7 +547,7 @@ a {
 .m-secret summary {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: var(--m-tap);
     font-size: 0.78rem;
     color: var(--m-jade);
     cursor: pointer;
