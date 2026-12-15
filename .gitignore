@@ -8,6 +8,9 @@
 /storage/pail
 /storage/blaze
 /vendor
+/frankenphp
+**/caddy
+frankenphp-worker.php
 .env
 .env.*
 !.env.example
