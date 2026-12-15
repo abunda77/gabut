@@ -18,6 +18,7 @@
 Homestead.json
 Homestead.yaml
 npm-debug.log
+.hallmark
 yarn-error.log
 /auth.json
 /.fleet

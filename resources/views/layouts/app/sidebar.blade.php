@@ -3,16 +3,28 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+    <body class="min-h-screen bg-[var(--d-paper)]">
+        <flux:sidebar sticky collapsible="mobile" class="app-sidebar">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <a href="{{ route('dashboard') }}" wire:navigate class="sb-brand">
+                    <span class="sb-brand-logo">
+                        <x-app-logo-icon class="size-5" />
+                    </span>
+                    <span class="sb-brand-name">{{ config('app.name', 'Laravel') }}</span>
+                </a>
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                <p class="sb-heading">{{ __('Platform') }}</p>
+
+                <flux:sidebar.group class="grid">
+                    <flux:sidebar.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        <x-slot name="icon">
+                            <span class="sb-chip sb-chip--jade">
+                                <flux:icon.home class="size-4" />
+                            </span>
+                        </x-slot>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
@@ -21,11 +33,23 @@
             <flux:spacer />
 
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
+                <p class="sb-heading">{{ __('Resources') }}</p>
+
+                <flux:sidebar.item href="https://github.com/laravel/livewire-starter-kit" target="_blank">
+                    <x-slot name="icon">
+                        <span class="sb-chip sb-chip--iris">
+                            <flux:icon.folder-git-2 class="size-4" />
+                        </span>
+                    </x-slot>
                     {{ __('Repository') }}
                 </flux:sidebar.item>
 
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
+                <flux:sidebar.item href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
+                    <x-slot name="icon">
+                        <span class="sb-chip sb-chip--sky">
+                            <flux:icon.book-open-text class="size-4" />
+                        </span>
+                    </x-slot>
                     {{ __('Documentation') }}
                 </flux:sidebar.item>
             </flux:sidebar.nav>
@@ -34,7 +58,7 @@
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
-        <flux:header class="lg:hidden">
+        <flux:header class="lg:hidden app-mobile-header">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />
@@ -65,7 +89,7 @@
                     <flux:menu.separator />
 
                     <flux:menu.radio.group>
-                        <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
+                        <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate class="sb-menu-item--amber">
                             {{ __('Settings') }}
                         </flux:menu.item>
                     </flux:menu.radio.group>
@@ -78,7 +102,7 @@
                             as="button"
                             type="submit"
                             icon="arrow-right-start-on-rectangle"
-                            class="w-full cursor-pointer"
+                            class="w-full cursor-pointer sb-menu-item--rose"
                             data-test="logout-button"
                         >
                             {{ __('Log out') }}
