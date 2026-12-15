@@ -1,5 +1,7 @@
 <?php
 
+use App\Actions\RekeningImages;
+use App\Concerns\RekeningValidationRules;
 use App\Models\Rekening;
 use App\Models\RekeningImage;
 use Flux\Flux;
@@ -11,6 +13,7 @@ use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
 new #[Title('Rekening')] class extends Component {
+    use RekeningValidationRules;
     use WithFileUploads;
     use WithPagination;
 
@@ -156,8 +159,7 @@ new #[Title('Rekening')] class extends Component {
             ->where('rekening_id', $this->editingRekeningId)
             ->findOrFail($imageId);
 
-        Storage::disk('public')->delete($image->path);
-        $image->delete();
+        app(RekeningImages::class)->remove($image);
 
         unset($this->formImages);
 
@@ -226,43 +228,9 @@ new #[Title('Rekening')] class extends Component {
             ? Rekening::query()->findOrFail($this->editingRekeningId)
             : null;
 
-        $validated = $this->validate([
-            'jenis_rekening' => ['required', 'in:'.Rekening::JENIS_PERSONAL.','.Rekening::JENIS_PT],
-            'bank' => ['required', 'string', 'max:255'],
-            'nama_nasabah' => ['required', 'string', 'max:255'],
-            'nomor_rekening' => ['required', 'string', 'max:255'],
-            'no_grup' => ['nullable', 'string', 'max:255'],
-            'sub_agent' => ['nullable', 'string', 'max:255'],
-            'nomor_handphone' => ['nullable', 'string', 'max:255'],
-            'nomor_kartu_atm' => ['nullable', 'string', 'max:255'],
-            'valid_thru' => ['nullable', 'string', 'regex:/^\d{2}\/\d{2}$/'],
-            'jenis_kartu_atm' => ['nullable', 'string', 'max:255'],
-            'cabang_bank' => ['nullable', 'string', 'max:255'],
-            'alamat_email' => ['nullable', 'string', 'email', 'max:255'],
-            'password_email' => ['nullable', 'string', 'max:255'],
-            'username_mbanking' => ['nullable', 'string', 'max:255'],
-            'ibu_kandung' => ['nullable', 'string', 'max:255'],
-            'newImages' => ['array'],
-            'newImages.*' => ['image', 'max:5120'],
-        ]);
+        $validated = $this->validate($this->rekeningRules());
 
-        $attributes = [
-            'jenis_rekening' => $validated['jenis_rekening'],
-            'no_grup' => $validated['no_grup'] ?: null,
-            'bank' => $validated['bank'],
-            'nama_nasabah' => $validated['nama_nasabah'],
-            'sub_agent' => $validated['sub_agent'] ?? null,
-            'nomor_handphone' => $validated['nomor_handphone'] ?? null,
-            'nomor_rekening' => $validated['nomor_rekening'],
-            'nomor_kartu_atm' => $validated['nomor_kartu_atm'] ?? null,
-            'valid_thru' => $validated['valid_thru'] ?? null,
-            'jenis_kartu_atm' => $validated['jenis_kartu_atm'] ?? null,
-            'cabang_bank' => $validated['cabang_bank'] ?? null,
-            'alamat_email' => $validated['alamat_email'] ?? null,
-            'password_email' => $validated['password_email'] ?? null,
-            'username_mbanking' => $validated['username_mbanking'] ?? null,
-            'ibu_kandung' => $validated['ibu_kandung'] ?? null,
-        ];
+        $attributes = $this->rekeningAttributes($validated);
 
         if ($rekening === null) {
             $rekening = Rekening::query()->create($attributes);
@@ -270,11 +238,7 @@ new #[Title('Rekening')] class extends Component {
             $rekening->fill($attributes)->save();
         }
 
-        foreach ($this->newImages as $image) {
-            $rekening->images()->create([
-                'path' => $image->store('rekening', 'public'),
-            ]);
-        }
+        app(RekeningImages::class)->attach($rekening, $this->newImages);
 
         $this->resetForm();
         $this->editingRekeningId = null;
@@ -301,9 +265,7 @@ new #[Title('Rekening')] class extends Component {
 
         $rekening = Rekening::query()->with('images')->findOrFail($this->deletingRekeningId);
 
-        foreach ($rekening->images as $image) {
-            Storage::disk('public')->delete($image->path);
-        }
+        app(RekeningImages::class)->removeAll($rekening);
 
         $rekening->delete();
 
