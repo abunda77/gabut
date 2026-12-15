@@ -7,7 +7,7 @@ Route::view('/', 'welcome')
     ->middleware(ServeMobilePage::class)
     ->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', ServeMobilePage::class])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });
 

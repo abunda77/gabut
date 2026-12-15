@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\Mobile\DashboardController;
 use App\Http\Controllers\Mobile\LandingController;
 use Closure;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ class ServeMobilePage
      */
     private const PAGES = [
         'home' => [LandingController::class, '__invoke'],
+        'dashboard' => [DashboardController::class, '__invoke'],
     ];
 
     /**

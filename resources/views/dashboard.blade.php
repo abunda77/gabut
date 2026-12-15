@@ -1,29 +1,6 @@
 @php
     $user = auth()->user();
-
-    $firstName = explode(' ', trim($user->name))[0] ?: $user->name;
-
-    $greeting = match (true) {
-        now()->hour < 12 => 'Good morning',
-        now()->hour < 18 => 'Good afternoon',
-        default => 'Good evening',
-    };
-
-    $passkeys = $user->passkeys()->get();
-    $passkeyCount = $passkeys->count();
-    $lastPasskeyUsed = $passkeys->max('last_used_at');
-
-    $checks = [
-        'email' => $user->email_verified_at !== null,
-        'two_factor' => $user->two_factor_confirmed_at !== null,
-        'passkeys' => $passkeyCount > 0,
-    ];
-
-    $completed = count(array_filter($checks));
-    $total = count($checks);
-    $pending = $total - $completed;
-
-    $octaneInstalled = class_exists(\Laravel\Octane\Octane::class);
+    extract(app(\App\Support\DashboardSummary::class)->for($user));
 @endphp
 
 <x-layouts::app :title="__('Dashboard')">
