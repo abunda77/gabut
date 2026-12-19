@@ -43,6 +43,28 @@ class BlockedIpTest extends TestCase
         ]);
     }
 
+    public function test_blocked_ip_is_rejected_through_a_proxy_using_the_forwarded_client_ip(): void
+    {
+        BlockedIp::factory()->create(['ip_address' => '203.0.113.9']);
+
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '172.68.1.5',
+            'HTTP_X_FORWARDED_FOR' => '203.0.113.9',
+        ])->get(route('home'))->assertForbidden();
+
+        $this->assertSame(1, BlockedIp::query()->where('ip_address', '203.0.113.9')->value('hits'));
+    }
+
+    public function test_clean_client_ip_behind_a_proxy_is_not_blocked(): void
+    {
+        BlockedIp::factory()->create(['ip_address' => '203.0.113.9']);
+
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '172.68.1.5',
+            'HTTP_X_FORWARDED_FOR' => '198.51.100.7',
+        ])->get(route('home'))->assertOk();
+    }
+
     public function test_whitelisted_loopback_address_is_never_blocked(): void
     {
         BlockedIp::factory()->create(['ip_address' => '127.0.0.1']);

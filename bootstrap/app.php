@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai header X-Forwarded-* dari proxy/CDN (mis. Cloudflare) supaya
+        // $request->ip() berisi IP klien asli, bukan IP edge proxy.
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(append: [
             ResolveViewport::class,
             BlockIpAddress::class,

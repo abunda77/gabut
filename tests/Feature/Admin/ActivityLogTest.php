@@ -51,6 +51,21 @@ class ActivityLogTest extends TestCase
         ]);
     }
 
+    public function test_real_client_ip_is_recorded_behind_a_proxy(): void
+    {
+        $this->withServerVariables([
+            'REMOTE_ADDR' => '172.68.1.5',
+            'HTTP_X_FORWARDED_FOR' => '203.0.113.9',
+        ])->get(route('home'))->assertOk();
+
+        $this->assertDatabaseHas('activity_logs', [
+            'ip_address' => '203.0.113.9',
+            'route_name' => 'home',
+        ]);
+
+        $this->assertDatabaseMissing('activity_logs', ['ip_address' => '172.68.1.5']);
+    }
+
     public function test_ignored_paths_are_not_recorded(): void
     {
         $this->actingAs($this->admin());
