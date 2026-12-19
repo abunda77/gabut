@@ -20,6 +20,9 @@ class RolePermissionSeeder extends Seeder
         ['name' => 'roles.manage', 'label' => 'Kelola peran', 'description' => 'Menambah, mengubah, dan menghapus peran.'],
         ['name' => 'permissions.manage', 'label' => 'Kelola izin', 'description' => 'Menambah, mengubah, dan menghapus izin.'],
         ['name' => 'rekening.manage', 'label' => 'Kelola rekening', 'description' => 'Menambah, mengubah, dan menghapus data rekening nasabah.'],
+        ['name' => 'activities.manage', 'label' => 'Lihat log aktivitas', 'description' => 'Membuka menu Activity dan membersihkan log request.'],
+        ['name' => 'ip-blocking.manage', 'label' => 'Kelola blokir IP', 'description' => 'Memblokir, menonaktifkan, dan menghapus alamat IP.'],
+        ['name' => 'backup.manage', 'label' => 'Kelola backup database', 'description' => 'Membuat, mengunduh, dan menghapus file backup database.'],
     ];
 
     /**

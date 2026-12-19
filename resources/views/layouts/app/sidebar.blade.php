@@ -76,6 +76,49 @@
                         </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endcan
+
+                @canany(['activities.manage', 'ip-blocking.manage'])
+                    <p class="sb-heading">{{ __('Keamanan') }}</p>
+
+                    <flux:sidebar.group class="grid">
+                        @can('activities.manage')
+                            <flux:sidebar.item :href="route('admin.activities')" :current="request()->routeIs('admin.activities')" wire:navigate>
+                                <x-slot name="icon">
+                                    <span class="sb-chip sb-chip--sky">
+                                        <flux:icon.list-bullet class="size-4" />
+                                    </span>
+                                </x-slot>
+                                {{ __('Activity') }}
+                            </flux:sidebar.item>
+                        @endcan
+
+                        @can('ip-blocking.manage')
+                            <flux:sidebar.item :href="route('admin.blocked-ips')" :current="request()->routeIs('admin.blocked-ips')" wire:navigate>
+                                <x-slot name="icon">
+                                    <span class="sb-chip sb-chip--rose">
+                                        <flux:icon.no-symbol class="size-4" />
+                                    </span>
+                                </x-slot>
+                                {{ __('Blocked IPs') }}
+                            </flux:sidebar.item>
+                        @endcan
+                    </flux:sidebar.group>
+                @endcanany
+
+                @can('backup.manage')
+                    <p class="sb-heading">{{ __('Sistem') }}</p>
+
+                    <flux:sidebar.group class="grid">
+                        <flux:sidebar.item :href="route('admin.backups')" :current="request()->routeIs('admin.backups')" wire:navigate>
+                            <x-slot name="icon">
+                                <span class="sb-chip sb-chip--amber">
+                                    <flux:icon.archive-box-arrow-down class="size-4" />
+                                </span>
+                            </x-slot>
+                            {{ __('Backup Database') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
             </flux:sidebar.nav>
 
             <flux:spacer />

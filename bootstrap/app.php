@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\BlockIpAddress;
+use App\Http\Middleware\LogActivity;
 use App\Http\Middleware\ResolveViewport;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -15,7 +17,16 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             ResolveViewport::class,
+            BlockIpAddress::class,
         ]);
+
+        $middleware->api(append: [
+            BlockIpAddress::class,
+        ]);
+
+        // LogActivity global & paling luar: 404 route tidak ditemukan pun tercatat,
+        // dan penolakan 403 dari BlockIpAddress tetap terekam.
+        $middleware->prepend(LogActivity::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
