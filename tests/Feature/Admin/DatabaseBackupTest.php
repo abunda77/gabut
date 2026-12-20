@@ -70,9 +70,9 @@ class DatabaseBackupTest extends TestCase
         config([
             'database.connections.mysql.host' => '127.0.0.1',
             'database.connections.mysql.port' => '3306',
-            'database.connections.mysql.database' => 'gabut',
-            'database.connections.mysql.username' => 'backup_user',
-            'database.connections.mysql.password' => 'rahasia-sekali',
+            'database.connections.mysql.database' => ' ',
+            'database.connections.mysql.username' => ' ',
+            'database.connections.mysql.password' => ' ',
         ]);
 
         $this->actingAs($this->operator());

@@ -185,6 +185,13 @@ select:focus[data-flux-control] {
         color: var(--d-ink);
     }
 
+    /* Tabel Flux memakai table-layout: fixed tetapi lebarnya auto, sehingga kolom
+       melebar mengikuti isi dan menabrak kolom sebelah. Paksa selebar panel agar
+       lebar kolom (w-*) dipakai dan isi panjang terpotong rapi. */
+    .dash-panel table[data-flux-table] {
+        width: 100%;
+    }
+
     .dash-chip {
         display: grid;
         place-items: center;

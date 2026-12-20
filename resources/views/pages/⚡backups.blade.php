@@ -202,7 +202,7 @@ new #[Title('Backup Database')] class extends Component {
 
                 <flux:table :paginate="$this->backups" class="border-t border-[var(--d-rule)]">
                     <flux:table.columns>
-                        <flux:table.column>
+                        <flux:table.column class="w-12">
                             <flux:checkbox
                                 wire:model.live="selectPage"
                                 :aria-label="__('Pilih semua backup pada halaman ini')"
@@ -210,11 +210,12 @@ new #[Title('Backup Database')] class extends Component {
                         </flux:table.column>
 
                         <flux:table.column>{{ __('Nama File') }}</flux:table.column>
-                        <flux:table.column>{{ __('Tipe') }}</flux:table.column>
-                        <flux:table.column>{{ __('Status') }}</flux:table.column>
-                        <flux:table.column>{{ __('Ukuran') }}</flux:table.column>
+                        <flux:table.column class="w-24">{{ __('Tipe') }}</flux:table.column>
+                        <flux:table.column class="w-24">{{ __('Status') }}</flux:table.column>
+                        <flux:table.column class="w-24">{{ __('Ukuran') }}</flux:table.column>
 
                         <flux:table.column
+                            class="w-40"
                             sortable
                             :sorted="true"
                             :direction="$sortDirection"
@@ -223,7 +224,7 @@ new #[Title('Backup Database')] class extends Component {
                             {{ __('Tanggal') }}
                         </flux:table.column>
 
-                        <flux:table.column align="end">{{ __('Aksi') }}</flux:table.column>
+                        <flux:table.column class="w-24" align="end">{{ __('Aksi') }}</flux:table.column>
                     </flux:table.columns>
 
                     <flux:table.rows>
@@ -240,11 +241,15 @@ new #[Title('Backup Database')] class extends Component {
                                 <flux:table.cell>
                                     <span class="flex items-center gap-2">
                                         <flux:icon.document-text class="size-4 flex-none text-[var(--d-muted)]" />
-                                        <span class="dash-row-title break-all">{{ $listedBackup->filename }}</span>
+                                        <span class="dash-row-title min-w-0 max-w-full truncate" title="{{ $listedBackup->filename }}">
+                                            {{ $listedBackup->filename }}
+                                        </span>
                                     </span>
 
                                     @if ($listedBackup->error)
-                                        <span class="dash-row-desc text-[var(--d-rose)]">{{ $listedBackup->error }}</span>
+                                        <span class="dash-row-desc max-w-full text-[var(--d-rose)]" title="{{ $listedBackup->error }}">
+                                            {{ $listedBackup->error }}
+                                        </span>
                                     @endif
                                 </flux:table.cell>
 

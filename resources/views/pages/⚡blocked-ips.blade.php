@@ -395,21 +395,23 @@ new #[Title('Blocked IPs')] class extends Component {
 
                 <flux:table :paginate="$this->blockedIps" class="border-t border-[var(--d-rule)]">
                     <flux:table.columns>
-                        <flux:table.column>{{ __('IP Address') }}</flux:table.column>
-                        <flux:table.column>{{ __('Status') }}</flux:table.column>
+                        <flux:table.column class="w-32">{{ __('IP Address') }}</flux:table.column>
+                        <flux:table.column class="w-28">{{ __('Status') }}</flux:table.column>
                         <flux:table.column>{{ __('Alasan') }}</flux:table.column>
-                        <flux:table.column>{{ __('Diblokir oleh') }}</flux:table.column>
-                        <flux:table.column>{{ __('Berakhir') }}</flux:table.column>
-                        <flux:table.column>{{ __('Ditolak') }}</flux:table.column>
-                        <flux:table.column>{{ __('Terakhir Ditolak') }}</flux:table.column>
-                        <flux:table.column align="end">{{ __('Aksi') }}</flux:table.column>
+                        <flux:table.column class="w-32">{{ __('Diblokir oleh') }}</flux:table.column>
+                        <flux:table.column class="w-36">{{ __('Berakhir') }}</flux:table.column>
+                        <flux:table.column class="w-16">{{ __('Ditolak') }}</flux:table.column>
+                        <flux:table.column class="w-24">{{ __('Terakhir Ditolak') }}</flux:table.column>
+                        <flux:table.column class="w-28" align="end">{{ __('Aksi') }}</flux:table.column>
                     </flux:table.columns>
 
                     <flux:table.rows>
                         @forelse ($this->blockedIps as $listedBlockedIp)
                             <flux:table.row :key="$listedBlockedIp->id">
-                                <flux:table.cell class="font-mono text-xs text-[var(--d-ink)]">
-                                    {{ $listedBlockedIp->ip_address }}
+                                <flux:table.cell>
+                                    <span class="dash-row-desc max-w-full font-mono text-xs" title="{{ $listedBlockedIp->ip_address }}">
+                                        {{ $listedBlockedIp->ip_address }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell>
@@ -418,19 +420,23 @@ new #[Title('Blocked IPs')] class extends Component {
                                     </flux:badge>
                                 </flux:table.cell>
 
-                                <flux:table.cell class="text-[var(--d-muted)]">
-                                    {{ $listedBlockedIp->reason ?: '—' }}
+                                <flux:table.cell>
+                                    <span class="dash-row-desc max-w-full" title="{{ $listedBlockedIp->reason }}">
+                                        {{ $listedBlockedIp->reason ?: '—' }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell>
-                                    <span class="dash-row-title">
+                                    <span class="dash-row-title max-w-full truncate" title="{{ $listedBlockedIp->blocked_by_name ?? $listedBlockedIp->blocker?->name }}">
                                         {{ $listedBlockedIp->blocked_by_name ?? $listedBlockedIp->blocker?->name ?? __('System') }}
                                     </span>
-                                    <span class="dash-row-desc">{{ $listedBlockedIp->created_at?->format('d M Y H:i') }}</span>
+                                    <span class="dash-row-desc max-w-full">{{ $listedBlockedIp->created_at?->format('d M Y H:i') }}</span>
                                 </flux:table.cell>
 
                                 <flux:table.cell class="text-[var(--d-muted)]">
-                                    {{ $listedBlockedIp->blocked_until?->format('d M Y H:i') ?? __('Permanen') }}
+                                    <span class="dash-row-desc max-w-full">
+                                        {{ $listedBlockedIp->blocked_until?->format('d M Y H:i') ?? __('Permanen') }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell>
@@ -440,7 +446,9 @@ new #[Title('Blocked IPs')] class extends Component {
                                 </flux:table.cell>
 
                                 <flux:table.cell class="text-[var(--d-muted)]">
-                                    {{ $listedBlockedIp->last_hit_at?->diffForHumans() ?? '—' }}
+                                    <span class="dash-row-desc max-w-full">
+                                        {{ $listedBlockedIp->last_hit_at?->diffForHumans() ?? '—' }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell align="end">

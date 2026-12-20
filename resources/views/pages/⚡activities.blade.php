@@ -169,13 +169,14 @@ new #[Title('Activity Log')] class extends Component {
 
                 <flux:table :paginate="$this->logs" class="border-t border-[var(--d-rule)]">
                     <flux:table.columns>
-                        <flux:table.column>{{ __('Method') }}</flux:table.column>
-                        <flux:table.column>{{ __('Status') }}</flux:table.column>
+                        <flux:table.column class="w-20">{{ __('Method') }}</flux:table.column>
+                        <flux:table.column class="w-20">{{ __('Status') }}</flux:table.column>
                         <flux:table.column>{{ __('URL') }}</flux:table.column>
-                        <flux:table.column>{{ __('Remote IP') }}</flux:table.column>
-                        <flux:table.column>{{ __('User') }}</flux:table.column>
+                        <flux:table.column class="w-32">{{ __('Remote IP') }}</flux:table.column>
+                        <flux:table.column class="w-36">{{ __('User') }}</flux:table.column>
 
                         <flux:table.column
+                            class="w-40"
                             sortable
                             :sorted="true"
                             :direction="$sortDirection"
@@ -184,8 +185,8 @@ new #[Title('Activity Log')] class extends Component {
                             {{ __('Created At') }}
                         </flux:table.column>
 
-                        <flux:table.column>{{ __('Times Ago') }}</flux:table.column>
-                        <flux:table.column align="end">{{ __('View') }}</flux:table.column>
+                        <flux:table.column class="w-28">{{ __('Times Ago') }}</flux:table.column>
+                        <flux:table.column class="w-20" align="end">{{ __('View') }}</flux:table.column>
                     </flux:table.columns>
 
                     <flux:table.rows>
@@ -203,28 +204,40 @@ new #[Title('Activity Log')] class extends Component {
                                     </flux:badge>
                                 </flux:table.cell>
 
-                                <flux:table.cell class="max-w-xs">
-                                    <span class="dash-row-title break-all">{{ $listedLog->url }}</span>
-                                    <span class="dash-row-desc">{{ $listedLog->route_name ?: '—' }}</span>
-                                </flux:table.cell>
-
-                                <flux:table.cell class="font-mono text-xs text-[var(--d-muted)]">
-                                    {{ $listedLog->ip_address }}
+                                <flux:table.cell>
+                                    <span class="dash-row-title max-w-full truncate" title="{{ $listedLog->url }}">
+                                        {{ $listedLog->url }}
+                                    </span>
+                                    <span class="dash-row-desc max-w-full" title="{{ $listedLog->route_name }}">
+                                        {{ $listedLog->route_name ?: '—' }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell>
-                                    <span class="dash-row-title">{{ $listedLog->user_name ?: __('Guest') }}</span>
+                                    <span class="dash-row-desc max-w-full font-mono text-xs" title="{{ $listedLog->ip_address }}">
+                                        {{ $listedLog->ip_address }}
+                                    </span>
+                                </flux:table.cell>
+
+                                <flux:table.cell>
+                                    <span class="dash-row-title max-w-full truncate" title="{{ $listedLog->user_name }}">
+                                        {{ $listedLog->user_name ?: __('Guest') }}
+                                    </span>
                                     @if ($listedLog->guard)
-                                        <span class="dash-row-desc">{{ $listedLog->guard }}</span>
+                                        <span class="dash-row-desc max-w-full">{{ $listedLog->guard }}</span>
                                     @endif
                                 </flux:table.cell>
 
                                 <flux:table.cell class="text-[var(--d-muted)]">
-                                    {{ $listedLog->created_at->format('d M Y H:i:s') }}
+                                    <span class="dash-row-desc max-w-full" title="{{ $listedLog->created_at->format('d M Y H:i:s') }}">
+                                        {{ $listedLog->created_at->format('d M Y H:i:s') }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell class="text-[var(--d-muted)]">
-                                    {{ $listedLog->created_at->diffForHumans() }}
+                                    <span class="dash-row-desc max-w-full" title="{{ $listedLog->created_at->diffForHumans() }}">
+                                        {{ $listedLog->created_at->diffForHumans() }}
+                                    </span>
                                 </flux:table.cell>
 
                                 <flux:table.cell align="end">
