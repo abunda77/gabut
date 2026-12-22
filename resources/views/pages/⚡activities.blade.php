@@ -214,9 +214,19 @@ new #[Title('Activity Log')] class extends Component {
                                 </flux:table.cell>
 
                                 <flux:table.cell>
-                                    <span class="dash-row-desc max-w-full font-mono text-xs" title="{{ $listedLog->ip_address }}">
-                                        {{ $listedLog->ip_address }}
-                                    </span>
+                                    @if ($listedLog->ip_address)
+                                        <a
+                                            href="https://check-host.net/ip-info?host={{ urlencode($listedLog->ip_address) }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="dash-row-desc max-w-full font-mono text-xs underline decoration-dotted underline-offset-2 hover:text-[var(--d-ink)]"
+                                            title="{{ __('Cek info IP :ip di check-host.net', ['ip' => $listedLog->ip_address]) }}"
+                                        >
+                                            {{ $listedLog->ip_address }}
+                                        </a>
+                                    @else
+                                        <span class="dash-row-desc max-w-full font-mono text-xs">—</span>
+                                    @endif
                                 </flux:table.cell>
 
                                 <flux:table.cell>
